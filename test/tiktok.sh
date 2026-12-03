@@ -26,6 +26,9 @@ test()
 echo "--- tiktok ---"
 echo ""
 
-test "TRACK" "https://www.tiktok.com/@astroshooter__/video/7196395432459636010"
+test "TRACK" "https://www.tiktok.com/@tiktok/video/7106594312292453675"
 
-#test "FEED" "https://www.tiktok.com/@astroshooter__"
+test "FEED" "https://www.tiktok.com/@tiktok"
+
+# NOTE: Videos with hashtags, each hashtag comes with its own 'id' and 'desc'.
+test "FEED HASHTAGS" "https://www.tiktok.com/@ciaoambino"
