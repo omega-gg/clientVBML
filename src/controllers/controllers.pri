@@ -4,6 +4,7 @@ HEADERS += $$SK_CORE/controllers/WController.h \
            $$SK_CORE/controllers/WController_p.h \
            $$SK_CORE/controllers/WControllerApplication.h \
            $$SK_CORE/controllers/WControllerApplication_p.h \
+           $$SK_CORE/controllers/WControllerDeclarative.h \
            $$SK_CORE/controllers/WControllerFile.h \
            $$SK_CORE/controllers/WControllerFile_p.h \
            $$SK_CORE/controllers/WControllerXml.h \
@@ -17,8 +18,12 @@ HEADERS += $$SK_CORE/controllers/WController.h \
            $$SK_MEDIA/controllers/WControllerMedia_p.h \
            src/controllers/ControllerCore.h \
 
+greaterThan(QT_MAJOR_VERSION, 5): HEADERS += $$SK_GUI/controllers/WControllerView.h \
+                                             $$SK_GUI/controllers/WControllerView_p.h \
+
 SOURCES += $$SK_CORE/controllers/WController.cpp \
            $$SK_CORE/controllers/WControllerApplication.cpp \
+           $$SK_CORE/controllers/WControllerDeclarative.cpp \
            $$SK_CORE/controllers/WControllerFile.cpp \
            $$SK_CORE/controllers/WControllerXml.cpp \
            $$SK_CORE/controllers/WControllerNetwork.cpp \
@@ -27,4 +32,6 @@ SOURCES += $$SK_CORE/controllers/WController.cpp \
            $$SK_GUI/controllers/WControllerPlaylist_patch.cpp \
            $$SK_MEDIA/controllers/WControllerMedia.cpp \
            src/controllers/ControllerCore.cpp \
+
+greaterThan(QT_MAJOR_VERSION, 5): SOURCES += $$SK_GUI/controllers/WControllerView.cpp \
 

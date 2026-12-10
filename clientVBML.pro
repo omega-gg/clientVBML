@@ -16,12 +16,12 @@ contains(QT_MAJOR_VERSION, 4) {
 
     QT += network qml xml xmlpatterns
 } else {
-    QT += network qml xml core5compat
+    QT += network qml quick widgets xml core5compat
 }
 
 # NOTE: This makes sure we don't build against the gui dependency. It does not work for Qt4
-#       because we need QDesktopServices.
-greaterThan(QT_MAJOR_VERSION, 4) {
+#       because we need QDesktopServices nor for Qt6 because WLoaderWeb needs it.
+contains(QT_MAJOR_VERSION, 5) {
     QT -= gui
 }
 
@@ -42,9 +42,12 @@ contains(QT_MAJOR_VERSION, 4) {
 
 DEFINES += QUAZIP_BUILD \
            SK_CONSOLE \
-           SK_NO_QML SK_NO_PLAYER SK_NO_TORRENT \
+           SK_NO_PLAYER SK_NO_TORRENT \
            SK_CORE_LIBRARY SK_GUI_LIBRARY SK_BACKEND_LIBRARY SK_MEDIA_LIBRARY \
            SK_CHARSET SK_BACKEND_LOCAL #SK_BACKEND_LOG
+
+# NOTE Qt5: There's no WLoaderWeb.
+!greaterThan(QT_MAJOR_VERSION, 5): DEFINES += SK_NO_QML
 
 deploy|android: DEFINES += SK_DEPLOY
 

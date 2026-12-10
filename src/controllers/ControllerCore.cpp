@@ -33,6 +33,7 @@
 #include <WControllerNetwork>
 #include <WControllerPlaylist>
 #include <WControllerMedia>
+#include <WLoaderWeb>
 #include <WBackendIndex>
 #include <WPlaylist>
 
@@ -108,6 +109,13 @@ ControllerCore::ControllerCore() : WController()
 
     W_CREATE_CONTROLLER(WControllerPlaylist);
     W_CREATE_CONTROLLER(WControllerMedia);
+
+#ifndef SK_NO_LOADERWEB
+    //---------------------------------------------------------------------------------------------
+    // LoaderWeb
+
+    wControllerPlaylist->registerLoader(WBackendNetQuery::TypeWeb, new WLoaderWeb(this));
+#endif
 
     //---------------------------------------------------------------------------------------------
     // Backend index
