@@ -41,8 +41,12 @@ external="$external/$1"
 
 if [ $1 = "win32" -o $1 = "win64" ]; then
 
+    os="windows"
+
     compiler="$compiler_win"
 else
+    os="default"
+
     compiler="default"
 fi
 
