@@ -87,6 +87,7 @@ private: // Variables
     WLibraryFolder * _folder;
 
     QString _url;
+    QString _urlIndex;
 
     QString _output;
 

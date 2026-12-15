@@ -10,9 +10,11 @@ Designed to retrieve and extract video resources through VBML [backends](https:/
 
 ## Usage
 
-    clientVBML <url>
+    clientVBML [--index=<url>] <url>
 
     Where <url> is the resource you want to retrieve and extract.
+
+    --index=<url>    Load the backends from this custom index
 
 ## Technology
 

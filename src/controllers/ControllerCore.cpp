@@ -93,14 +93,23 @@ ControllerCore::ControllerCore() : WController()
 
     qDebug("clientVBML %s", sk->version().C_STR);
 
-    if (argc != 2)
+    for (int i = 1; i < argc; i++)
+    {
+        QString string = argv[i];
+
+        if (string.startsWith("--index="))
+        {
+            _urlIndex = string.mid(8);
+        }
+        else _url = string;
+    }
+
+    if (_url.isEmpty())
     {
         usage();
 
         return false;
     }
-
-    _url = argv[1];
 
     qDebug("url: %s", _url.C_STR);
 
@@ -146,18 +155,22 @@ ControllerCore::ControllerCore() : WController()
 
 void ControllerCore::usage() const
 {
-    qDebug("Usage: clientVBML <url>");
+    qDebug("Usage: clientVBML [--index=<url>] <url>");
 }
 
 //-------------------------------------------------------------------------------------------------
 
 void ControllerCore::createIndex()
 {
+    if (_urlIndex.isEmpty())
+    {
 #ifdef SK_NO_TORRENT
-    _index = new WBackendIndex(WControllerFile::fileUrl(_path + "/backend/indexLite.vbml"));
+        _index = new WBackendIndex(WControllerFile::fileUrl(_path + "/backend/indexLite.vbml"));
 #else
-    _index = new WBackendIndex(WControllerFile::fileUrl(_path + "/backend/index.vbml"));
+        _index = new WBackendIndex(WControllerFile::fileUrl(_path + "/backend/index.vbml"));
 #endif
+    }
+    else _index = new WBackendIndex(_urlIndex);
 
     connect(_index, SIGNAL(loaded()), this, SLOT(onIndexLoaded()));
 }
@@ -280,6 +293,14 @@ void ControllerCore::onLoaded()
 void ControllerCore::onIndexLoaded()
 {
     disconnect(_index, SIGNAL(loaded()), this, SLOT(onIndexLoaded()));
+
+    // NOTE: The '--index' url does not support updates.
+    if (_urlIndex.isEmpty() == false)
+    {
+        onIndexUpdated();
+
+        return;
+    }
 
 #if defined(SK_BACKEND_LOCAL) && defined(SK_DEPLOY) == false
     // NOTE: This makes sure that we have the latest local vbml loaded.
