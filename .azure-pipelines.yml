@@ -15,7 +15,6 @@ jobs:
   - publish: $(System.DefaultWorkingDirectory)/clientVBML.zip
     artifact: clientVBML-win32-qt5
 
-# NOTE: Running test(s) on this build.
 - job: win64_qt5
   pool:
     vmImage: "windows-latest"
@@ -25,10 +24,23 @@ jobs:
       sh build.sh win64 all
       cd deploy
       7z a ../clientVBML.zip *
+  - publish: $(System.DefaultWorkingDirectory)/clientVBML.zip
+    artifact: clientVBML-win64-qt5
+
+# NOTE: Running test(s) on this build.
+- job: win64_qt6
+  pool:
+    vmImage: "windows-latest"
+  steps:
+  - bash: |
+      sh environment.sh qt6
+      sh build.sh win64 all
+      cd deploy
+      7z a ../clientVBML.zip *
       cp ../test/*.sh .
       sh all.sh
   - publish: $(System.DefaultWorkingDirectory)/clientVBML.zip
-    artifact: clientVBML-win64-qt5
+    artifact: clientVBML-win64-qt6
 
 #--------------------------------------------------------------------------------------------------
 # macOS
