@@ -26,7 +26,7 @@ test()
 echo "--- odysee ---"
 echo ""
 
-test "TRACK" "https://odysee.com/coldplay:e"
+test "TRACK" "https://odysee.com/@Odysee:8/FutureofOdyseeVideo:0"
 
 test "TRACK HLS" \
      "https://odysee.com/165---spiritual-war-1:a6acf6cf4330c44019005d72e291b6dcbdb445dc"
