@@ -431,7 +431,9 @@ elif [ $1 = "macOS" ]; then
 
     cd -
 
-    codesign --force --deep --sign - deploy/$target.app
+    $find deploy -name "*.dylib" -exec codesign --force --sign - {} +
+
+    codesign --force --sign - deploy/$target
 
 elif [ $1 = "linux" ]; then
 
